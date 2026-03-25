@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="DMSService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+            <Annotation Term="Core.Links">
+                <Collection>
+                    <Record>
+                        <PropertyValue Property="rel" String="author"/>
+                        <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+                    </Record>
+                </Collection>
+            </Annotation>
+            <EntityContainer Name="EntityContainer">
+                <ActionImport Name="uploadDocument" Action="DMSService.uploadDocument"/>
+                <ActionImport Name="getDocuments" Action="DMSService.getDocuments"/>
+                <ActionImport Name="downloadDocument" Action="DMSService.downloadDocument"/>
+            </EntityContainer>
+            <ComplexType Name="Document">
+                <Property Name="objectId" Type="Edm.String"/>
+                <Property Name="fileName" Type="Edm.String"/>
+                <Property Name="mimeType" Type="Edm.String"/>
+                <Property Name="createdAt" Type="Edm.String"/>
+            </ComplexType>
+            <Action Name="uploadDocument" IsBound="false">
+                <Parameter Name="objectId" Type="Edm.String"/>
+                <Parameter Name="fileName" Type="Edm.String"/>
+                <Parameter Name="content" Type="Edm.Binary"/>
+                <ReturnType Type="Edm.String"/>
+            </Action>
+            <Action Name="getDocuments" IsBound="false">
+                <Parameter Name="objectId" Type="Edm.String"/>
+                <ReturnType Type="Collection(DMSService.Document)" Nullable="true"/>
+            </Action>
+            <Action Name="downloadDocument" IsBound="false">
+                <Parameter Name="objectId" Type="Edm.String"/>
+            </Action>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

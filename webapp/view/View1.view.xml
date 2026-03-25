@@ -1,0 +1,100 @@
+<mvc:View controllerName="dmscmisui5.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:unified="sap.ui.unified"
+    xmlns:core="sap.ui.core">
+
+    <Page title="DMS Document Management">
+
+        <content>
+           
+            <!-- Upload Section -->
+            <VBox class="sapUiMediumMargin">
+
+                <Title text="Upload Document" level="H4" />
+
+                <HBox class="sapUiSmallMarginTop" alignItems="Center">
+
+                    <unified:FileUploader
+                        id="fileUploader"
+                        width="300px"
+                        buttonText="Choose File"
+                        change="onFileChange"
+                        multiple="true" />
+
+                    <Button
+                        text="Upload"
+                        type="Emphasized"
+                        class="sapUiSmallMarginBegin"
+                        press="onUpload" />
+
+                </HBox>
+
+            </VBox>
+
+            <HBox class="sapUiSmallMarginTop">
+
+    <Button
+        text="Create Folder"
+        icon="sap-icon://folder"
+        press="onCreateFolder" />
+
+</HBox>
+            <!-- Documents Table -->
+            <VBox class="sapUiMediumMarginTop">
+
+                <Title text="Uploaded Documents" level="H4" />
+
+                <Table
+                    id="docTable"
+                    items="{/documents}"
+                    class="sapUiSmallMarginTop">
+
+                    <columns>
+                        <Column>
+                            <Text text="File Name" />
+                        </Column>
+
+                        <Column>
+                            <Text text="object Type" />
+                        </Column>
+                        <!-- <Column>
+    <Text text="Created On"/>
+</Column> -->
+
+                        <Column width="200px" hAlign="Center">
+                            <Text text="Action" />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem press="onItemPress" type="Navigation">
+                            <cells>
+                                
+                                <Text text="{object/properties/cmis:name/value}" />
+                                <Text text="{object/properties/cmis:objectTypeId/value}" />
+                                <!-- <Text text="{object/properties/cmis:creationDate/value}" /> -->
+                                <HBox justifyContent="Center" gap="0.5rem" >
+                                <Button
+                                    icon="sap-icon://download"
+                                    type="Transparent"
+                                    press="onDownload"
+                                    enabled="{= ${object/properties/cmis:objectTypeId/value} !== 'cmis:folder'}" />
+                                    <Button
+                                    icon="sap-icon://delete"
+                                    type="Transparent"
+                                    press="onDelete" />
+                                    </HBox>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>
